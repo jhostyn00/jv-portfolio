@@ -56,7 +56,7 @@ export default function Hero({ ready }) {
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="mono">Now playing — {site.tagline}</span>
+            <span className="mono">{site.tagline}</span>
             Construyo productos web con <em>código limpio</em> y <em>diseño cuidado</em>.
             E-commerce, e-learning, integraciones con IA y sistemas a medida desde Lima.
           </motion.p>
@@ -91,9 +91,9 @@ export default function Hero({ ready }) {
         <span>Since {site.since} — Available</span>
         <a className="needle-btn" href="#trabajo">
           <Eq signal={false} />
-          Soltar la aguja → Lado A
+          Ver proyectos →
         </a>
-        <span>Stereo · 12" · Hi-Fi</span>
+        <span>Lima · Full Stack · 2022</span>
       </div>
     </section>
   )

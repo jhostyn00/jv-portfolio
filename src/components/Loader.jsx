@@ -29,7 +29,7 @@ export default function Loader({ onDone }) {
       <div className="loader-row mono">
         <span><strong>{site.catalog}</strong></span>
         <span>{site.rpm}</span>
-        <span>colocando la aguja… {p}%</span>
+        <span>iniciando… {p}%</span>
       </div>
       <div className="loader-bar">
         <i style={{ width: `${p}%` }} />

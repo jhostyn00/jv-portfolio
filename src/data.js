@@ -14,6 +14,7 @@ export const site = {
   phone: '+51 916 621 635',
   whatsapp: 'https://wa.me/51916621635',
   availability: 'Disponible · Q1 2026',
+  formEndpoint: 'https://formspree.io/f/xaqzbope',
   since: '2022',
   catalog: 'JV-916-LP', // nº de catálogo del "disco"
   rpm: '33⅓ RPM',
@@ -80,7 +81,7 @@ export const tracks = [
 
 export const about = {
   index: '003',
-  eyebrow: 'Sobre mí — Lado B',
+  eyebrow: 'Sobre mí',
   headingA: 'Construyo productos',
   headingEm: 'que se ven bien',
   headingB: 'y funcionan.',

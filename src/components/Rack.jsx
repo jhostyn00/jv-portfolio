@@ -35,8 +35,8 @@ export default function Rack() {
     <section className="panel panel--dark" id="stack" style={{ marginTop: 0 }}>
       <div className="panel-inner">
         <div className="section-head mono">
-          <span><b className="idx">∿</b> — Rack de amplificación</span>
-          <span>Stack técnico · niveles de canal 0–100</span>
+          <span><b className="idx">∿</b> — Tech Stack</span>
+          <span>Skills · nivel 0–100</span>
         </div>
 
         <div className="rack-grid">

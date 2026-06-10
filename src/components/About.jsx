@@ -7,7 +7,7 @@ export default function About() {
       <div className="panel-inner">
         <div className="section-head mono">
           <span><b className="idx">{about.index}</b> — {about.eyebrow}</span>
-          <span>Liner notes · El humano detrás del disco</span>
+          <span>El humano detrás del código</span>
         </div>
 
         <div className="about-grid">

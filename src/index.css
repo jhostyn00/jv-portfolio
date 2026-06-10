@@ -356,6 +356,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-canvas { opacity: 0.85; }
 }
 
+@media (max-width: 640px) {
+  .hero-title { font-size: clamp(52px, 14vw, 100px); }
+  .hero-bottom { flex-wrap: wrap; gap: 10px; }
+  .hero-bottom > span:last-child { display: none; }
+}
+
 /* ── Marquee ─────────────────────────────────────────────── */
 
 .marquee {
@@ -490,7 +496,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 760px) {
   .track { grid-template-columns: 1fr; }
-  .track-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .track-n { display: none; }
+  .track-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 8px; }
+  .track-side span { display: none; }
+  .track-side .track-year, .track-side .track-link { display: inline-flex; }
 }
 
 /* ── Sobre mí ────────────────────────────────────────────── */
@@ -789,9 +798,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .cform-send:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 65, 1, 0.35); }
+.cform-send:disabled { opacity: 0.6; pointer-events: none; }
+
+.cform-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  color: var(--smoke);
+  padding-top: 8px;
+}
+.cform-check {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--signal);
+}
+.cform-error {
+  color: var(--signal);
+  font-size: 13px;
+}
 
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; }
+  .contact-title { font-size: clamp(44px, 12vw, 100px); }
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
@@ -831,4 +860,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 640px) {
   .hero-top .reg { display: none; }
   .hero-top { justify-content: space-between; }
+}
+
+/* ── Sin hover en dispositivos táctiles ──────────────────── */
+
+@media (hover: none) {
+  .nav-links a:hover { background: transparent; color: inherit; }
+  .pill:hover { border-color: var(--line-d); color: var(--bone); }
+  .needle-btn:hover { background: transparent; color: var(--bone); border-color: var(--line-d); }
+  .track:hover { padding-left: 0; }
+  .track:hover::before { transform: scaleY(0); }
+  .track:hover .track-link { background: transparent; color: var(--ink); border-color: var(--line-l); }
+  .track-link:hover { background: transparent !important; border-color: var(--line-l) !important; color: var(--ink) !important; }
+  .contact-mail:hover { color: var(--bone); border-color: var(--line-d); }
+  .contact-meta a:hover b { color: var(--bone); }
+  .liner-role a:hover { color: var(--mud); }
+  .cform-send:hover { transform: none; box-shadow: none; }
 }

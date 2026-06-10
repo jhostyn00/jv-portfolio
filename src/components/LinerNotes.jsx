@@ -7,7 +7,7 @@ export default function LinerNotes() {
       <div className="panel-inner">
         <div className="section-head mono">
           <span><b className="idx">REC</b> — Trayectoria</span>
-          <span>Sesiones de grabación · 2022 — presente</span>
+          <span>2022 — presente</span>
         </div>
 
         <div className="liner">

@@ -7,7 +7,7 @@ export default function Tracklist() {
       <div className="panel-inner">
         <div className="section-head mono">
           <span><b className="idx">002</b> — Trabajo reciente</span>
-          <span>Lado A · {tracks.length} tracks · 2024—2025</span>
+          <span>{tracks.length} proyectos · 2024—2025</span>
         </div>
 
         <div className="tracklist">

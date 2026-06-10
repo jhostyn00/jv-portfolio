@@ -357,9 +357,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 @media (max-width: 640px) {
-  .hero-title { font-size: clamp(52px, 14vw, 100px); }
+  .hero-top .reg { display: none; }
+  .hero-top { justify-content: space-between; }
+  .hero-title { font-size: 10vw; }
+  .hero-title .row--2 { margin-left: 3.5vw; }
   .hero-bottom { flex-wrap: wrap; gap: 10px; }
   .hero-bottom > span:last-child { display: none; }
+  .track-title { font-size: clamp(22px, 7vw, 48px); }
+  .contact-title { font-size: 9vw; }
+  .section-head { flex-direction: column; gap: 4px; }
 }
 
 /* ── Marquee ─────────────────────────────────────────────── */
@@ -820,7 +826,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; }
-  .contact-title { font-size: clamp(44px, 12vw, 100px); }
+  .contact-title { font-size: clamp(44px, 10vw, 100px); }
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
@@ -855,11 +861,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .eq i, .vu i, .rec, .loader-disc { animation: none !important; }
   * { transition-duration: 0.01ms !important; }
-}
-
-@media (max-width: 640px) {
-  .hero-top .reg { display: none; }
-  .hero-top { justify-content: space-between; }
 }
 
 /* ── Sin hover en dispositivos táctiles ──────────────────── */

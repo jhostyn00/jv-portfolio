@@ -8,10 +8,35 @@ Concepto: el portfolio como un **LP**. El hero es la portada del disco, los proy
 
 ```bash
 npm install
+cp .env.example .env   # y pega tu access key de Web3Forms
 npm run dev      # desarrollo → http://localhost:5173
 npm run build    # producción → carpeta dist/
 npm run preview  # previsualizar el build
 ```
+
+## Formulario de contacto
+
+Usa **Web3Forms**: el mensaje llega como correo normal a la cuenta con la que
+se generó el access key. No requiere backend.
+
+1. En <https://web3forms.com> pon tu correo y pulsa *Create Access Key*.
+2. Pega la key en `.env` como `VITE_WEB3FORMS_KEY`.
+3. En Vercel: **Settings → Environment Variables** → misma variable → *Redeploy*.
+
+Sin esa variable el formulario no envía nada y muestra el estado de error
+(Vite elimina la llamada `fetch` en build si la key está vacía).
+
+El correo llega con asunto *"Nuevo mensaje desde tu portfolio — {nombre}"* y
+el campo `replyto` apunta al visitante, así que responder desde Gmail le
+contesta a él directamente. Incluye un honeypot (`botcheck`) contra spam.
+
+## Analítica
+
+**Vercel Web Analytics** vía `@vercel/analytics`. Como el proyecto es Vite
+(no Next.js), el import correcto es `@vercel/analytics/react` — el panel de
+Vercel sugiere `/next` por defecto, que aquí no funciona. El componente
+`<Analytics />` se monta en `src/App.jsx`. Solo registra datos en el dominio
+desplegado en Vercel, no en `localhost`.
 
 ## Dónde editar tu contenido
 
@@ -56,6 +81,5 @@ src/
 
 ## Notas
 
-- El formulario envía un `mailto:` preformateado con asunto *"Nuevo proyecto web — {nombre}"*.
 - Respeta `prefers-reduced-motion` (apaga marquee, EQ, VU y transiciones largas).
 - Accesible: foco visible, etiquetas aria en elementos decorativos, navegación por anclas.

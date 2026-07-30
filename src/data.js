@@ -14,7 +14,14 @@ export const site = {
   phone: '+51 916 621 635',
   whatsapp: 'https://wa.me/51916621635',
   availability: 'Disponible · Q1 2026',
-  formEndpoint: 'https://formspree.io/f/xaqzbope',
+
+  // ── Formulario de contacto (Web3Forms) ──────────────────────
+  // Los mensajes llegan como correo normal a la cuenta con la que
+  // generaste el access key en https://web3forms.com
+  // La key se pone en .env como VITE_WEB3FORMS_KEY (ver .env.example).
+  // Es pública por diseño: Web3Forms la valida contra tu dominio.
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
   since: '2022',
   catalog: 'JV-916-LP', // nº de catálogo del "disco"
   rpm: '33⅓ RPM',

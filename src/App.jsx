@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { AnimatePresence } from 'framer-motion'
+// Este proyecto es Vite + React, no Next.js → el import correcto es
+// '@vercel/analytics/react' (el panel de Vercel muestra '/next' por defecto).
+import { Analytics } from '@vercel/analytics/react'
 import { scrollState } from './scrollState'
 
 import Loader from './components/Loader'
@@ -66,6 +69,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Analytics />
     </>
   )
 }

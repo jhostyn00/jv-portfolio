@@ -3,22 +3,49 @@ import Reveal from './Reveal'
 import { site, contact } from '../data'
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', msg: '' })
+  const [form, setForm] = useState({ name: '', email: '', msg: '', botcheck: '' })
   const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   const submit = async (e) => {
     e.preventDefault()
+
+    // Trampa antispam: si un bot rellenó el campo oculto, fingimos éxito
+    // y no gastamos un envío.
+    if (form.botcheck) {
+      setStatus('success')
+      return
+    }
+
+    if (!site.formAccessKey) {
+      console.error('[contacto] Falta VITE_WEB3FORMS_KEY — revisa tu .env')
+      setStatus('error')
+      return
+    }
+
     setStatus('sending')
     try {
       const res = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: form.name, email: form.email, message: form.msg }),
+        body: JSON.stringify({
+          access_key: site.formAccessKey,
+          subject: `Nuevo mensaje desde tu portfolio — ${form.name}`,
+          from_name: 'Portfolio JV',
+          name: form.name,
+          email: form.email,
+          replyto: form.email, // responder en Gmail le contesta a la persona
+          message: form.msg,
+        }),
       })
-      if (res.ok) {
+      const data = await res.json().catch(() => null)
+
+      // Web3Forms responde 200 con { success: false } en varios fallos,
+      // así que no basta con mirar res.ok.
+      if (res.ok && data?.success) {
         setStatus('success')
-        setForm({ name: '', email: '', msg: '' })
+        setForm({ name: '', email: '', msg: '', botcheck: '' })
       } else {
+        console.error('[contacto] Envío rechazado:', data?.message ?? res.status)
         setStatus('error')
       }
     } catch {
@@ -74,6 +101,17 @@ export default function Contact() {
               </div>
             ) : (
               <form className="cform" onSubmit={submit}>
+                {/* Honeypot: invisible para personas, irresistible para bots */}
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={form.botcheck}
+                  onChange={set('botcheck')}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0 }}
+                />
                 <label className="mono">
                   Nombre
                   <input
